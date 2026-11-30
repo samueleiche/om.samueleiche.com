@@ -2,6 +2,7 @@
 node_modules
 /dist
 /dev-dist
+.wrangler
 
 # local env files
 .env.local

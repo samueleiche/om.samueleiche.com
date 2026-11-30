@@ -38,7 +38,8 @@
 import { computed, ref } from 'vue'
 
 import { store } from '@/support/store'
-import { loadAudio } from '@/support/audio'
+import { cacheAudio, loadAudio } from '@/support/audio'
+import defaultBowlUrl from '@/assets/large-bowl-1.mp3'
 import { trackEvent } from '@/support/analytics'
 import { getNotificationPermission, requestNotificationPermission } from '@/support/notification'
 import { timerOptions } from '@/support/settings'
@@ -55,6 +56,7 @@ import FooterButton from './components/FooterButton.vue'
 import InstallButton from './components/InstallButton.vue'
 
 updateThemeColorMeta('#ffffff')
+cacheAudio([defaultBowlUrl])
 
 const { transitionToView, AppView } = useViewController()
 const appVersion = import.meta.env.VITE_APP_VERSION
@@ -90,7 +92,7 @@ function onSelect(id: number, event: PointerEvent) {
 	store.actions.setTimerInterval(id)
 
 	loadAudio({
-		defaultBowl: 'https://assets.samueleiche.com/media/bowls/large-bowl-1.mp3',
+		defaultBowl: defaultBowlUrl,
 	}).catch((err) => {
 		const msg = '[loadAudio]:' + err
 
