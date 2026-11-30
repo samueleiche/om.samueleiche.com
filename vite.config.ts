@@ -78,16 +78,14 @@ export default defineConfig({
 				globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,avif,woff2}'],
 				runtimeCaching: [
 					{
-						urlPattern: /^https:\/\/assets\.samueleiche\.com\/.*/i,
+						// the cache is filled by cacheAudio() in src/support/audio.ts
+						urlPattern: /\.mp3$/i,
 						handler: 'CacheFirst',
 						options: {
 							cacheName: 'audio',
-							expiration: {
-								maxEntries: 10,
-								maxAgeSeconds: 60 * 60 * 24 * 365, // <== 365 days
-							},
+							rangeRequests: true,
 							cacheableResponse: {
-								statuses: [0, 200],
+								statuses: [200],
 							},
 						},
 					},
