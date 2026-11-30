@@ -4,7 +4,7 @@
 
 		<div class="center-content">
 			<div class="stage-backdrop"></div>
-			<img class="sound-image" src="../../../assets/large-bowl.png" alt="" />
+			<img class="sound-image" src="../../../assets/large-bowl.webp" alt="" />
 		</div>
 
 		<LotusMenu :options="timerOptions" :modelValue="timerInterval" @update:modelValue="onSelect" />

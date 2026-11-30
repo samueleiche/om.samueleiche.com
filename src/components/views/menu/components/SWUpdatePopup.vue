@@ -15,17 +15,12 @@ export default defineComponent({
 	setup() {
 		const { needRefresh, updateServiceWorker } = useRegisterSW()
 
-		const close = async () => {
-			needRefresh.value = false
-		}
-
 		function onConfirm() {
 			updateServiceWorker()
 		}
 
 		return {
 			needRefresh,
-			close,
 			onConfirm,
 		}
 	},

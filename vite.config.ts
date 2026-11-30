@@ -22,8 +22,10 @@ export default defineConfig({
 		VitePWA({
 			devOptions: {
 				enabled: true,
+				suppressWarnings: true,
 			},
 			manifest: {
+				id: '/',
 				name: 'OM',
 				description: 'A helpful web app to encourage regular mindful breaks',
 				theme_color: '#ffffff',
@@ -31,44 +33,17 @@ export default defineConfig({
 				icons: [
 					{ src: 'android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
 					{ src: 'android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
+					{ src: 'android-chrome-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 				],
 			},
 			workbox: {
-				globPatterns: ['**/*.{js,css,html,ico,png,jpg}'],
+				globPatterns: ['**/*.{js,css,html,ico,png,jpg,webp,avif,woff2}'],
 				runtimeCaching: [
 					{
 						urlPattern: /^https:\/\/assets\.samueleiche\.com\/.*/i,
 						handler: 'CacheFirst',
 						options: {
 							cacheName: 'audio',
-							expiration: {
-								maxEntries: 10,
-								maxAgeSeconds: 60 * 60 * 24 * 365, // <== 365 days
-							},
-							cacheableResponse: {
-								statuses: [0, 200],
-							},
-						},
-					},
-					{
-						urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-						handler: 'CacheFirst',
-						options: {
-							cacheName: 'google-fonts-cache',
-							expiration: {
-								maxEntries: 10,
-								maxAgeSeconds: 60 * 60 * 24 * 365, // <== 365 days
-							},
-							cacheableResponse: {
-								statuses: [0, 200],
-							},
-						},
-					},
-					{
-						urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-						handler: 'CacheFirst',
-						options: {
-							cacheName: 'gstatic-fonts-cache',
 							expiration: {
 								maxEntries: 10,
 								maxAgeSeconds: 60 * 60 * 24 * 365, // <== 365 days
