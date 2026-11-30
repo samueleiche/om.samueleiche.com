@@ -1,6 +1,6 @@
 import { ref, readonly } from 'vue'
-import { tryOnScopeDispose } from '../support/vue'
-import { isDocumentVisible } from '../support/utils'
+import { tryOnScopeDispose } from '@/support/vue'
+import { isDocumentVisible } from '@/support/utils'
 import { useEventListener } from './useEventListener'
 
 type TickerFn = (fn: () => void) => number

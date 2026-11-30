@@ -1,6 +1,6 @@
 import { watch, unref } from 'vue'
-import { noop } from '../support/utils'
-import { tryOnScopeDispose } from '../support/vue'
+import { noop } from '@/support/utils'
+import { tryOnScopeDispose } from '@/support/vue'
 
 export function useEventListener(
 	target: EventTarget | undefined,

@@ -4,7 +4,7 @@
 
 <script lang="ts">
 import { computed, defineComponent } from 'vue'
-import { store } from '../../../../support/store'
+import { store } from '@/support/store'
 
 export default defineComponent({
 	setup() {

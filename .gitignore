@@ -3,7 +3,6 @@ node_modules
 /dist
 /dev-dist
 
-
 # local env files
 .env.local
 .env.*.local
@@ -16,8 +15,4 @@ pnpm-debug.log*
 
 # Editor directories and files
 .vscode/sftp.json
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?

@@ -48,7 +48,7 @@ import { updateThemeColorMeta } from '@/support/dom'
 import { useViewController } from '@/composables/global/useViewController'
 
 import LotusMenu from './components/LotusMenu/LotusMenu.vue'
-import AppLayout from '../../app/AppLayout.vue'
+import AppLayout from '@/components/app/AppLayout.vue'
 import SWUpdatePopup from './components/SWUpdatePopup.vue'
 import BackgroundImage from './components/BackgroundImage.vue'
 import FooterButton from './components/FooterButton.vue'

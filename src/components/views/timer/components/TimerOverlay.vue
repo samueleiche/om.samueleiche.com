@@ -20,14 +20,14 @@
 <script lang="ts">
 import { defineComponent, computed } from 'vue'
 
-import { store } from '../../../../support/store'
-import { trackEvent } from '../../../../support/analytics'
-import { timerOptions } from '../../../../support/settings'
+import { store } from '@/support/store'
+import { trackEvent } from '@/support/analytics'
+import { timerOptions } from '@/support/settings'
 
-import { useOverlay, OverlayName } from '../../../../composables/global/useOverlay'
-import { useViewController } from '../../../../composables/global/useViewController'
+import { useOverlay, OverlayName } from '@/composables/global/useOverlay'
+import { useViewController } from '@/composables/global/useViewController'
 
-import AppOverlay from '../../../app/AppOverlay.vue'
+import AppOverlay from '@/components/app/AppOverlay.vue'
 
 export default defineComponent({
 	components: {

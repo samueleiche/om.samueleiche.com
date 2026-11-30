@@ -1,4 +1,4 @@
-import { m2PI } from '../../../../support/utils'
+import { m2PI } from '@/support/utils'
 
 interface Circle {
 	radius: number

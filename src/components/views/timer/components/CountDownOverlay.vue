@@ -12,9 +12,9 @@
 
 <script lang="ts">
 import { defineComponent, computed } from 'vue'
-import { useCountDown } from '../../../../composables/global/useCountDown'
-import AppOverlay from '../../../app/AppOverlay.vue'
-import { useViewController } from '../../../../composables/global/useViewController'
+import { useCountDown } from '@/composables/global/useCountDown'
+import AppOverlay from '@/components/app/AppOverlay.vue'
+import { useViewController } from '@/composables/global/useViewController'
 
 export default defineComponent({
 	components: {
