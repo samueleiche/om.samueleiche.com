@@ -10,7 +10,7 @@
 		"build-only": "vite build",
 		"lint": "eslint . --fix",
 		"prettier": "prettier . --write",
-		"type-check": "vue-tsc -p tsconfig.app.json --noEmit",
+		"type-check": "vue-tsc --build",
 		"prepare": "husky"
 	},
 	"dependencies": {

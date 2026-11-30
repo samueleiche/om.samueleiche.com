@@ -1,5 +1,11 @@
+const quote = (files) => files.map((file) => `"${file}"`).join(' ')
+
 export default {
-	'src/**/*.{js,ts,vue,json,scss}': ['npm run prettier', 'npm run lint'],
-	'src/**/*.{ts,vue}': () => 'npm run type-check',
-	'*.html': 'npm run prettier',
+	'src/**/*.{ts,vue}': (files) => [
+		`prettier --write ${quote(files)}`,
+		`eslint --fix ${quote(files)}`,
+		'npm run type-check',
+	],
+	'src/**/*.{js,json,scss}': 'prettier --write',
+	'*.html': 'prettier --write',
 }
