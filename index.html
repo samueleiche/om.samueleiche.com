@@ -16,19 +16,6 @@
 		<meta property="og:title" content="OM" />
 		<meta property="og:description" content="A helpful app to encourage regular mindful breaks" />
 		<meta property="og:image" content="https://om.samueleiche.com/android-chrome-512x512.png" />
-
-		<% if (env.MODE === 'production') { %>
-		<!-- Global site tag (gtag.js) - Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=%VITE_GTM_ID%"></script>
-		<script>
-			window.dataLayer = window.dataLayer || []
-			function gtag() {
-				dataLayer.push(arguments)
-			}
-			gtag('js', new Date())
-			gtag('config', '%VITE_GTM_ID%', { app_name: 'om', app_version: '%VITE_APP_VERSION%' }) // sends page view and configures default params
-		</script>
-		<% } %>
 	</head>
 
 	<body>

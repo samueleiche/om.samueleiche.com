@@ -1,17 +1,5 @@
 import { isDocumentVisible } from './utils'
 
-type WakeLockType = 'screen'
-
-export interface WakeLockSentinel extends EventTarget {
-	type: WakeLockType
-	released: boolean
-	release: () => Promise<void>
-}
-
-type NavigatorWithWakeLock = Navigator & {
-	wakeLock: { request: (type: WakeLockType) => Promise<WakeLockSentinel> }
-}
-
 const isSupported = 'wakeLock' in navigator
 let lock: WakeLockSentinel | null = null
 
@@ -22,7 +10,7 @@ export async function requestWakeLock() {
 	}
 
 	try {
-		lock = await (navigator as NavigatorWithWakeLock).wakeLock.request('screen')
+		lock = await navigator.wakeLock.request('screen')
 		console.info('[requestWakeLock]: Acquired')
 	} catch (e) {
 		console.info('[requestWakeLock]: Failed to acquire')

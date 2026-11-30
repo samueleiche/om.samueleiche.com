@@ -24,7 +24,6 @@
 		"@vue/eslint-config-prettier": "^10.2.0",
 		"@vue/eslint-config-typescript": "^14.9.0",
 		"@vue/tsconfig": "^0.9.1",
-		"ejs": "^6.0.1",
 		"eslint": "9.39.2",
 		"eslint-plugin-vue": "^10.13.0",
 		"husky": "^9.1.7",
@@ -34,7 +33,6 @@
 		"sass": "^1.108.2",
 		"typescript": "^6.0.3",
 		"vite": "^8.4.0",
-		"vite-plugin-ejs": "^2.0.0",
 		"vite-plugin-mkcert": "^2.1.0",
 		"vite-plugin-pwa": "^2.0.0",
 		"vue-tsc": "^3.3.14"

@@ -1,19 +1,5 @@
 const isWebNotificationSupported = 'Notification' in window
 
-// Safari doesn't support the promise-based version of notification.requestPermission()
-// https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API/Using_the_Notifications_API
-function isNotificationPromise() {
-	try {
-		Notification.requestPermission().then()
-	} catch (err) {
-		console.warn(err)
-
-		return false
-	}
-
-	return true
-}
-
 export function getNotificationPermission() {
 	if (!isWebNotificationSupported) {
 		return {
@@ -50,13 +36,5 @@ export function requestNotificationPermission(): Promise<NotificationPermission 
 		return Promise.resolve()
 	}
 
-	if (isNotificationPromise()) {
-		return Notification.requestPermission()
-	} else {
-		return new Promise((resolve) => {
-			Notification.requestPermission(() => {
-				resolve()
-			})
-		})
-	}
+	return Notification.requestPermission()
 }
