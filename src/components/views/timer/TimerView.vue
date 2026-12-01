@@ -158,7 +158,7 @@ export default defineComponent({
 						value: elapsedMins,
 						nonInteraction: true,
 					})
-					sendNotification('OM says:', `${elapsedMins}min passed`)
+					sendNotification('Sati Bell', `${elapsedMins}min passed`)
 
 					stop()
 					start()

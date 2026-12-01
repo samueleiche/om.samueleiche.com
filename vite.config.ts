@@ -21,7 +21,7 @@ function gtag(): Plugin {
 			}
 
 			const id = env.VITE_GTM_ID ?? ''
-			const params = JSON.stringify({ app_name: 'om', app_version: env.VITE_APP_VERSION })
+			const params = JSON.stringify({ app_name: 'sati-bell', app_version: env.VITE_APP_VERSION })
 
 			return [
 				{
@@ -64,7 +64,8 @@ export default defineConfig({
 			},
 			manifest: {
 				id: '/',
-				name: 'OM',
+				name: 'Sati Bell',
+				short_name: 'Bell',
 				description: 'A helpful web app to encourage regular mindful breaks',
 				theme_color: '#ffffff',
 				background_color: '#ffffff',

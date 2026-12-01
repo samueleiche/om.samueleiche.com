@@ -1,9 +1,9 @@
 <br>
 
-<h3 align="center">OM - One Minute (of Mindfulness)</h3>
+<h3 align="center">Sati Bell</h3>
 
 <p align="center">
-    App available online at <b><a href="https://om.samueleiche.com">om.samueleiche.com</a></b>
+    App available online at <b><a href="https://bell.facingmind.com">bell.facingmind.com</a></b>
 </p>
 
 <br>
