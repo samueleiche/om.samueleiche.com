@@ -31,6 +31,7 @@
 		</div>
 
 		<SWUpdatePopup />
+		<RedirectPopup />
 	</AppLayout>
 </template>
 
@@ -51,6 +52,7 @@ import { useViewController } from '@/composables/global/useViewController'
 import LotusMenu from './components/LotusMenu/LotusMenu.vue'
 import AppLayout from '@/components/app/AppLayout.vue'
 import SWUpdatePopup from './components/SWUpdatePopup.vue'
+import RedirectPopup from './components/RedirectPopup.vue'
 import BackgroundImage from './components/BackgroundImage.vue'
 import FooterButton from './components/FooterButton.vue'
 import InstallButton from './components/InstallButton.vue'
