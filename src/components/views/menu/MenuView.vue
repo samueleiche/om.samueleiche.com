@@ -22,7 +22,7 @@
 			/>
 			<FooterButton
 				v-if="canAskNotificationPermission"
-				label="Enable web notifications"
+				label="Desktop notifications (ask)"
 				@click="askNotificationPermission"
 			/>
 			<InstallButton />
