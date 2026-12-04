@@ -12,6 +12,10 @@ const taglines = [
 	'A temple bell in a browser tab',
 	'Begin again, every bell',
 	'Same bell, new moment',
+	'Mastery lives in repetition',
+	'What you repeat, you become',
+	"You're invited, every time",
+	'Each pause, more familiar',
 ]
 
 useTitle(`${taglines[Math.floor(Math.random() * taglines.length)]} | ` + document.title)
