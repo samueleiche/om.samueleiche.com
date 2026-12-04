@@ -17,8 +17,9 @@ const taglines = [
 	"You're invited, every time",
 	'Each pause, more familiar',
 ]
+const documentTagline = taglines[Math.floor(Math.random() * taglines.length)]
 
-useTitle(`${taglines[Math.floor(Math.random() * taglines.length)]} | ` + document.title)
+useTitle(`${documentTagline} | ${document.title}`)
 
 const app = createApp(App)
 
