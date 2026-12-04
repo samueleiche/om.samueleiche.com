@@ -25,7 +25,7 @@ import { trackEvent } from '@/support/analytics'
 import { timerOptions } from '@/support/settings'
 
 import { useOverlay, OverlayName } from '@/composables/global/useOverlay'
-import { useViewController } from '@/composables/global/useViewController'
+import { useViewController } from '@/composables/global/useViewController/useViewController'
 
 import AppOverlay from '@/components/app/AppOverlay.vue'
 

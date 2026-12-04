@@ -14,7 +14,7 @@
 import { defineComponent, computed } from 'vue'
 import { useCountDown } from '@/composables/global/useCountDown'
 import AppOverlay from '@/components/app/AppOverlay.vue'
-import { useViewController } from '@/composables/global/useViewController'
+import { useViewController } from '@/composables/global/useViewController/useViewController'
 
 export default defineComponent({
 	components: {

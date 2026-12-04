@@ -12,6 +12,8 @@
 
 <br>
 
+<!-- about:start -->
+
 Sati Bell rings a singing bowl at an interval you choose, over and over, until you stop it. Each time it sounds, it is an invitation to pause, breathe and come back to where you are.
 
 That is the whole app. The rest of this page is about why something so small is worth doing.
@@ -84,7 +86,7 @@ Sitting practice keeps the basic skill sharp, but the skill is meant for the res
 
 #### For a beautiful mind
 
-> Every half hour, think to yourself, "I hope others can be happy." You can think that interchangeably with: "I hope they can all be free from suffering."\
+> Every half hour, think to yourself: "I hope others can be happy." You can think that interchangeably with: "I hope they can all be free from suffering."\
 > — Khyentse Norbu
 
 Instead of following the breath, use it to turn your mind toward the good of others. Mahayana Buddhism calls this attitude _bodhicitta_ and regards it as the highest motivation. Whatever you are in the middle of, the bell is a chance to think: _may my activities, in their own way, serve the welfare of all beings._ A moment of goodwill every half hour is small, but as long as you are willing to do this, it is impossible that no result will come.
@@ -92,6 +94,8 @@ Instead of following the breath, use it to turn your mind toward the good of oth
 #### For anything else
 
 You can also use it to timebox work, steep tea, remind yourself to stand up and stretch, or signal a classroom. It is a bell. Use it however it helps.
+
+<!-- about:end -->
 
 ## Features
 
@@ -132,6 +136,8 @@ npm i
 npm run dev
 ```
 
+<!-- about:start -->
+
 ## Credits
 
 - Inspired by:
@@ -143,7 +149,9 @@ npm run dev
 
 ## Sharing the gift of mindfulness
 
-Sati Bell is free to use. I made it with my own well-being in mind and believe it can benefit anyone. Please feel free to share it with whoever may find value in it.
+Sati Bell is free to use and [open source](https://github.com/samueleiche/bell.facingmind.com). I made it with my own well-being in mind and believe it can benefit anyone. Please feel free to share it with whoever may find value in it.
+
+<!-- about:end -->
 
 ## Licence
 

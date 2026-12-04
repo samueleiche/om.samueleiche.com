@@ -1,13 +1,22 @@
 <template>
 	<AppViewTransition>
-		<Component :is="activeView.component" />
+		<Component :is="viewComponent" />
 	</AppViewTransition>
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue'
-import { useViewController } from './composables/global/useViewController'
+import { computed, defineComponent, type Component } from 'vue'
+import { useViewController, AppView } from './composables/global/useViewController/useViewController'
 import AppViewTransition from './components/app/AppViewTransition.vue'
+import MenuView from './components/views/menu/MenuView.vue'
+import TimerView from './components/views/timer/TimerView.vue'
+import AboutView from './components/views/about/AboutView.vue'
+
+const views: Record<AppView, Component> = {
+	[AppView.MENU]: MenuView,
+	[AppView.TIMER]: TimerView,
+	[AppView.ABOUT]: AboutView,
+}
 
 export default defineComponent({
 	components: {
@@ -15,8 +24,9 @@ export default defineComponent({
 	},
 	setup() {
 		const { activeView } = useViewController()
+		const viewComponent = computed(() => views[activeView.value])
 
-		return { activeView }
+		return { viewComponent }
 	},
 })
 </script>

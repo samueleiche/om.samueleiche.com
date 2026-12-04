@@ -26,7 +26,7 @@
 				@click="askNotificationPermission"
 			/>
 			<InstallButton />
-			<FooterButton label="About this app" link="https://samueleiche.github.io/bell.facingmind.com" />
+			<FooterButton label="About this app" @click="openAbout" />
 			<FooterButton :label="'v' + appVersion" />
 		</div>
 
@@ -47,7 +47,7 @@ import { timerOptions } from '@/support/settings'
 import { isMobile } from '@/support/utils'
 import { updateThemeColorMeta } from '@/support/dom'
 
-import { useViewController } from '@/composables/global/useViewController'
+import { useViewController } from '@/composables/global/useViewController/useViewController'
 
 import LotusMenu from './components/LotusMenu/LotusMenu.vue'
 import AppLayout from '@/components/app/AppLayout.vue'
@@ -80,6 +80,10 @@ function toggleReducedMotionMode() {
 
 function toggleStartWithSound() {
 	store.actions.toggleStartWithSound()
+}
+
+function openAbout(event: MouseEvent) {
+	transitionToView(AppView.ABOUT, event.currentTarget as HTMLElement)
 }
 
 function onSelect(id: number, event: PointerEvent) {

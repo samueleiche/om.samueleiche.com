@@ -1,5 +1,7 @@
 import { fileURLToPath, URL } from 'node:url'
+import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
+import MarkdownIt from 'markdown-it'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
 import mkcert from 'vite-plugin-mkcert'
@@ -47,6 +49,49 @@ function gtag(): Plugin {
 	}
 }
 
+// exposes the parts of README.md between `<!-- about:start -->` and `<!-- about:end -->`
+// as an HTML string, importable from 'virtual:about'
+function about(): Plugin {
+	const virtualId = 'virtual:about'
+	const resolvedId = '\0' + virtualId
+	const readmePath = fileURLToPath(new URL('./README.md', import.meta.url))
+	const markers = /<!--\s*about:start\s*-->([\s\S]*?)<!--\s*about:end\s*-->/g
+
+	return {
+		name: 'about',
+		resolveId(id) {
+			return id === virtualId ? resolvedId : undefined
+		},
+		load(id) {
+			if (id !== resolvedId) {
+				return
+			}
+
+			this.addWatchFile(readmePath)
+
+			const readme = readFileSync(readmePath, 'utf-8')
+			const sections = [...readme.matchAll(markers)].map((match) => match[1]!.trim())
+
+			if (!sections.length) {
+				this.error('No about:start / about:end markers found in README.md')
+			}
+
+			const md = new MarkdownIt()
+
+			md.renderer.rules.link_open = (tokens, idx, options, _env, self) => {
+				tokens[idx]!.attrSet('target', '_blank')
+				tokens[idx]!.attrSet('rel', 'noopener')
+
+				return self.renderToken(tokens, idx, options)
+			}
+
+			const html = md.render(sections.join('\n\n'))
+
+			return `export default ${JSON.stringify(html)}`
+		},
+	}
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
 	server: {
@@ -55,6 +100,7 @@ export default defineConfig({
 	plugins: [
 		mkcert(),
 		gtag(),
+		about(),
 		// https://vite-pwa-org.netlify.app/guide/development.html#development
 		// https://vite-pwa-org.netlify.app/frameworks/vue.html
 		VitePWA({
